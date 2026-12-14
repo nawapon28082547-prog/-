@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Live Subtitle">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>Live Subtitle — แปลซับเป็นไทย</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">文</div><div><b>Live Subtitle</b><small>อ่านซับจากภาพ · แปลเป็นภาษาไทย</small></div></div>
+  <span class="tag">เว็บแอป</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">HUANGGUO / หวงหั๋ว</p>
+    <h1>ดูซับต่างภาษา<br><span>เข้าใจเป็นภาษาไทย</span></h1>
+    <p class="muted">เปิดเว็บวิดีโอ แล้วนำภาพหน้าจอที่มีซับมาอ่านและแปลได้จากหน้านี้</p>
+    <a class="primary linkbtn" href="https://www.huangguo.tv/" target="_blank" rel="noopener">เปิดเว็บไซต์ Huangguo ↗</a>
+    <p class="hint">เว็บไซต์จะเปิดอีกแท็บหนึ่ง เพื่อให้คุณกลับมาที่ Live Subtitle ได้ง่าย</p>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><span class="step">01</span><h2>นำภาพซับเข้ามา</h2></div><span class="mini">OCR</span></div>
+    <p class="muted">ขณะดูคลิป ให้ถ่ายภาพหน้าจอที่เห็นซับ แล้วเลือกภาพจากเครื่อง</p>
+    <label class="upload" for="imageInput">
+      <span class="uploadicon">＋</span><b>เลือกรูปภาพ / ภาพหน้าจอ</b><small>รองรับ JPG, PNG, WEBP</small>
+    </label>
+    <input id="imageInput" type="file" accept="image/*" capture="environment" hidden>
+    <div id="previewWrap" class="previewwrap" hidden><img id="preview" alt="ภาพตัวอย่าง"><button id="clearImage" class="ghost">ลบภาพ</button></div>
+    <div class="controls">
+      <label>ภาษาซับต้นฉบับ
+        <select id="lang">
+          <option value="chi_sim">จีนตัวย่อ</option><option value="chi_tra">จีนตัวเต็ม</option>
+          <option value="jpn">ญี่ปุ่น</option><option value="kor">เกาหลี</option>
+          <option value="eng">อังกฤษ</option><option value="auto">ไม่แน่ใจ / อื่น ๆ</option>
+        </select>
+      </label>
+      <button id="readBtn" class="primary" disabled>อ่านข้อความจากภาพ</button>
+    </div>
+    <div class="progress" id="progress" hidden><div id="bar"></div></div>
+    <p id="status" class="status" aria-live="polite">ยังไม่ได้เลือกรูปภาพ</p>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><span class="step">02</span><h2>ข้อความที่ตรวจพบ</h2></div></div>
+    <textarea id="sourceText" rows="4" placeholder="ข้อความซับที่ OCR อ่านได้จะแสดงตรงนี้ หรือวางข้อความเองก็ได้"></textarea>
+    <div class="controls">
+      <button id="translateBtn" class="primary" disabled>แปลเป็นภาษาไทย</button>
+      <button id="copySource" class="ghost">คัดลอกต้นฉบับ</button>
+    </div>
+  </section>
+
+  <section class="panel result">
+    <div class="sectionhead"><div><span class="step">03</span><h2>คำแปลภาษาไทย</h2></div><span class="mini green">THAI</span></div>
+    <div id="translation" class="translation">คำแปลจะแสดงตรงนี้</div>
+    <div class="controls"><button id="copyThai" class="ghost">คัดลอกคำแปล</button></div>
+  </section>
+
+  <section class="notice">
+    <b>ข้อจำกัดที่ควรรู้</b>
+    <p>บน iPhone เว็บแอปทั่วไปไม่สามารถอ่านข้อความจากวิดีโอที่กำลังเล่นอยู่ในอีกแท็บได้โดยตรง และ iOS Safari ยังจำกัดการจับภาพหน้าจอ/วิดีโอจากแท็บอื่น ดังนั้นรุ่นต้นแบบนี้ใช้ภาพหน้าจอเป็นแหล่ง OCR ยังไม่ใช่คำบรรยายสดอัตโนมัติ</p>
+    <p>การอ่านภาพใช้ Tesseract.js และการแปลใช้บริการแปลออนไลน์ของ MyMemory ต้องเชื่อมต่ออินเทอร์เน็ต ข้อความอาจมีข้อผิดพลาด โดยเฉพาะซับที่เล็กหรือมีพื้นหลังซับซ้อน</p>
+  </section>
+</main>
+<footer>Live Subtitle · Prototype for iOS Safari</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body></html>
